@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forêt Digitale — Agence Web Seine-et-Marne</title>
+<meta name="description" content="Agence web locale — Sites, applications et solutions digitales pour artisans, hôteliers et commerçants du bassin de Fontainebleau (77).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --noir:#1C1A17;
+  --craie:#F5F0E8;
+  --chene:#8B6F47;
+  --sable:#C4A97D;
+  --mousse:#3D5A3E;
+  --lin:#E8E0D0;
+  --texte-sec:#6B5E4E;
+  --blanc:#FFFFFF;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--craie);color:var(--noir);line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(28,26,23,0.95);backdrop-filter:blur(8px)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--sable);letter-spacing:0.02em;text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:#C8BCA8;text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--sable)}
+.nav-cta{background:var(--chene);color:var(--blanc);padding:0.55rem 1.25rem;border-radius:4px;font-size:0.8rem;font-weight:600;text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;transition:background 0.2s}
+.nav-cta:hover{background:var(--sable);color:var(--noir)}
+@media(max-width:768px){
+  .nav-links{display:none}
+  nav{padding:0.9rem 1.25rem}
+}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--noir);display:flex;flex-direction:column;justify-content:center;padding:7rem 4rem 5rem;position:relative;overflow:hidden}
+.hero-bg-lines{position:absolute;right:0;top:0;width:50%;height:100%;opacity:0.06}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(196,169,125,0.15);border:1px solid rgba(196,169,125,0.3);color:var(--sable);font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding:0.4rem 1rem;border-radius:50px;margin-bottom:2rem}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--mousse);border-radius:50%;display:block}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5rem);color:var(--blanc);line-height:1.1;margin-bottom:1.5rem;max-width:700px}
+.hero-title em{color:var(--sable);font-style:italic}
+.hero-subtitle{font-size:1.1rem;color:#C8BCA8;max-width:520px;line-height:1.7;margin-bottom:2.5rem;font-weight:300}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn-primary{background:var(--chene);color:var(--blanc);padding:0.9rem 2rem;border-radius:4px;font-weight:600;text-decoration:none;font-size:0.9rem;letter-spacing:0.03em;transition:background 0.2s,transform 0.15s;display:inline-block}
+.btn-primary:hover{background:var(--sable);color:var(--noir);transform:translateY(-1px)}
+.btn-ghost{color:var(--sable);font-weight:500;text-decoration:none;font-size:0.9rem;display:flex;align-items:center;gap:0.5rem;transition:gap 0.2s}
+.btn-ghost:hover{gap:0.8rem}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:3rem;border-top:1px solid rgba(196,169,125,0.2);flex-wrap:wrap}
+.stat-item{text-align:left}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--sable);display:block;line-height:1}
+.stat-label{font-size:0.78rem;color:#9A8E7F;letter-spacing:0.06em;text-transform:uppercase;margin-top:0.3rem;display:block}
+.hero-tree{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:300px;height:500px;opacity:0.07;pointer-events:none}
+@media(max-width:768px){
+  .hero{padding:6rem 1.5rem 3rem}
+  .hero-tree{display:none}
+  .hero-stats{gap:1.5rem}
+}
+
+/* SECTION GLOBALS */
+section{padding:5rem 4rem}
+.section-eyebrow{font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--chene);margin-bottom:0.75rem;display:block}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);line-height:1.15;margin-bottom:1rem}
+.section-lead{font-size:1.05rem;color:var(--texte-sec);max-width:560px;line-height:1.75}
+@media(max-width:768px){section{padding:3.5rem 1.5rem}}
+
+/* ABOUT */
+.about{background:var(--blanc)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1100px;margin:0 auto}
+.about-visual{background:var(--noir);border-radius:8px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.about-avatar{font-family:'Playfair Display',serif;font-size:4rem;color:var(--sable)}
+.about-territory{position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;background:rgba(28,26,23,0.9);border:1px solid rgba(196,169,125,0.25);border-radius:6px;padding:0.75rem 1rem}
+.territory-label{font-size:0.7rem;color:var(--sable);letter-spacing:0.1em;text-transform:uppercase;font-weight:600}
+.territory-val{font-size:0.85rem;color:#C8BCA8;margin-top:0.2rem}
+.about-content{padding:1rem 0}
+.about-content .section-title{margin-bottom:1.25rem}
+.differentiators{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+.diff-item{display:flex;gap:1rem;align-items:flex-start}
+.diff-icon{width:36px;height:36px;background:var(--lin);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+.diff-text strong{display:block;font-size:0.9rem;font-weight:600;color:var(--noir);margin-bottom:0.15rem}
+.diff-text span{font-size:0.85rem;color:var(--texte-sec)}
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .about-visual{aspect-ratio:16/9}
+}
+
+/* SERVICES */
+.services{background:var(--craie)}
+.services-header{text-align:center;max-width:600px;margin:0 auto 3.5rem}
+.services-header .section-lead{margin:0 auto}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:0 auto}
+.service-card{background:var(--blanc);border:1px solid var(--lin);border-radius:8px;padding:2rem;transition:border-color 0.2s,transform 0.2s;position:relative;overflow:hidden}
+.service-card:hover{border-color:var(--sable);transform:translateY(-3px)}
+.service-card.featured{border-color:var(--chene);border-width:2px}
+.service-tag{position:absolute;top:1rem;right:1rem;background:var(--mousse);color:#D4E8D4;font-size:0.65rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0.25rem 0.6rem;border-radius:50px}
+.service-num{font-family:'Inter',monospace;font-size:0.75rem;color:var(--sable);font-weight:600;letter-spacing:0.1em;margin-bottom:1rem;display:block}
+.service-icon{font-size:1.5rem;margin-bottom:1rem}
+.service-name{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:0.75rem;color:var(--noir)}
+.service-desc{font-size:0.88rem;color:var(--texte-sec);line-height:1.65;margin-bottom:1.5rem}
+.service-price{font-size:0.8rem;color:var(--chene);font-weight:600;border-top:1px solid var(--lin);padding-top:1rem}
+.service-features{list-style:none;margin-bottom:1.5rem}
+.service-features li{font-size:0.83rem;color:var(--texte-sec);padding:0.3rem 0;display:flex;align-items:center;gap:0.5rem}
+.service-features li::before{content:'✓';color:var(--mousse);font-weight:700;font-size:0.8rem}
+@media(max-width:900px){.services-grid{grid-template-columns:1fr}}
+
+/* PROCESS */
+.process{background:var(--noir);color:var(--blanc)}
+.process-header{text-align:center;margin-bottom:4rem}
+.process-header .section-title{color:var(--blanc)}
+.process-header .section-eyebrow{color:var(--sable)}
+.process-header .section-lead{color:#C8BCA8;margin:0 auto}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1100px;margin:0 auto;position:relative}
+.process-steps::before{content:'';position:absolute;top:2rem;left:10%;right:10%;height:1px;background:rgba(196,169,125,0.2)}
+.step{text-align:center;padding:1rem}
+.step-circle{width:4rem;height:4rem;border-radius:50%;border:1px solid rgba(196,169,125,0.4);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;background:rgba(196,169,125,0.08)}
+.step-num{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--sable)}
+.step-name{font-weight:600;font-size:0.9rem;color:var(--blanc);margin-bottom:0.5rem;letter-spacing:0.02em}
+.step-desc{font-size:0.82rem;color:#9A8E7F;line-height:1.6}
+@media(max-width:768px){
+  .process-steps{grid-template-columns:1fr 1fr}
+  .process-steps::before{display:none}
+}
+
+/* SECTEURS */
+.secteurs{background:var(--blanc)}
+.secteurs-header{margin-bottom:3rem}
+.secteurs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:1100px;margin:0 auto}
+.secteur-card{background:var(--craie);border-radius:8px;padding:1.5rem;text-align:center;border:1px solid transparent;transition:border-color 0.2s,background 0.2s}
+.secteur-card:hover{border-color:var(--lin);background:var(--blanc)}
+.secteur-emoji{font-size:2rem;display:block;margin-bottom:0.75rem}
+.secteur-name{font-weight:600;font-size:0.9rem;color:var(--noir);margin-bottom:0.35rem}
+.secteur-desc{font-size:0.78rem;color:var(--texte-sec)}
+@media(max-width:768px){.secteurs-grid{grid-template-columns:1fr 1fr}}
+
+/* TEMOIGNAGES */
+.temoignages{background:var(--craie)}
+.temoignages-header{text-align:center;margin-bottom:3.5rem}
+.temoignages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:0 auto}
+.temo-card{background:var(--blanc);border-radius:8px;padding:2rem;border:1px solid var(--lin)}
+.temo-quote{font-family:'Playfair Display',serif;font-size:1.05rem;line-height:1.6;color:var(--noir);margin-bottom:1.5rem;font-style:italic}
+.temo-author{display:flex;align-items:center;gap:0.75rem}
+.temo-avatar{width:40px;height:40px;border-radius:50%;background:var(--lin);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:var(--chene);flex-shrink:0}
+.temo-name{font-weight:600;font-size:0.85rem;color:var(--noir);display:block}
+.temo-role{font-size:0.75rem;color:var(--texte-sec)}
+@media(max-width:900px){.temoignages-grid{grid-template-columns:1fr}}
+
+/* PRICING */
+.pricing{background:var(--noir)}
+.pricing-header{text-align:center;margin-bottom:4rem}
+.pricing-header .section-title{color:var(--blanc)}
+.pricing-header .section-eyebrow{color:var(--sable)}
+.pricing-header .section-lead{color:#C8BCA8;margin:0 auto}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:900px;margin:0 auto}
+.pricing-card{background:rgba(245,240,232,0.05);border:1px solid rgba(196,169,125,0.2);border-radius:8px;padding:2rem;transition:border-color 0.2s}
+.pricing-card.popular{border-color:var(--chene);background:rgba(139,111,71,0.12)}
+.pricing-card:hover{border-color:rgba(196,169,125,0.5)}
+.pricing-plan{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--sable);font-weight:600;margin-bottom:0.75rem;display:block}
+.pricing-price{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--blanc);margin-bottom:0.25rem}
+.pricing-price span{font-size:1rem;font-weight:400;color:#9A8E7F}
+.pricing-desc{font-size:0.82rem;color:#9A8E7F;margin-bottom:1.5rem;line-height:1.5}
+.pricing-features{list-style:none;margin-bottom:2rem}
+.pricing-features li{font-size:0.83rem;color:#C8BCA8;padding:0.4rem 0;display:flex;align-items:center;gap:0.6rem;border-bottom:1px solid rgba(196,169,125,0.1)}
+.pricing-features li:last-child{border-bottom:none}
+.pricing-features li::before{content:'→';color:var(--sable);font-size:0.7rem}
+.btn-pricing{display:block;text-align:center;padding:0.8rem;border-radius:4px;font-weight:600;font-size:0.85rem;text-decoration:none;letter-spacing:0.04em;transition:all 0.2s}
+.btn-pricing-primary{background:var(--chene);color:var(--blanc)}
+.btn-pricing-primary:hover{background:var(--sable);color:var(--noir)}
+.btn-pricing-ghost{border:1px solid rgba(196,169,125,0.4);color:var(--sable)}
+.btn-pricing-ghost:hover{border-color:var(--sable);background:rgba(196,169,125,0.1)}
+.popular-badge{background:var(--mousse);color:#D4E8D4;font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:50px;margin-left:0.5rem}
+@media(max-width:768px){.pricing-grid{grid-template-columns:1fr}}
+
+/* CTA FINAL */
+.cta-final{background:var(--chene);padding:5rem 4rem;text-align:center}
+.cta-final .section-title{color:var(--blanc);font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem}
+.cta-final p{color:rgba(255,255,255,0.8);font-size:1rem;max-width:480px;margin:0 auto 2.5rem}
+.cta-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.btn-white{background:var(--blanc);color:var(--chene);padding:0.9rem 2rem;border-radius:4px;font-weight:700;text-decoration:none;font-size:0.9rem;transition:all 0.2s}
+.btn-white:hover{background:var(--craie)}
+.btn-outline-white{border:2px solid rgba(255,255,255,0.6);color:var(--blanc);padding:0.9rem 2rem;border-radius:4px;font-weight:600;text-decoration:none;font-size:0.9rem;transition:all 0.2s}
+.btn-outline-white:hover{border-color:var(--blanc);background:rgba(255,255,255,0.1)}
+@media(max-width:768px){.cta-final{padding:3.5rem 1.5rem}}
+
+/* FOOTER */
+footer{background:var(--noir);padding:3rem 4rem;border-top:1px solid rgba(196,169,125,0.15)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;flex-wrap:wrap;gap:2rem}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--sable)}
+.footer-brand p{font-size:0.78rem;color:#6B5E4E;margin-top:0.3rem;font-family:'Inter',sans-serif}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+.footer-links a{font-size:0.8rem;color:#9A8E7F;text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--sable)}
+.footer-legal{font-size:0.75rem;color:#4A4035;width:100%;text-align:center;padding-top:2rem;border-top:1px solid rgba(196,169,125,0.08);max-width:1100px;margin:2rem auto 0}
+@media(max-width:768px){footer{padding:2.5rem 1.5rem}}
+
+/* MODALES */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(28,26,23,0.75);z-index:200;overflow-y:auto;padding:2rem 1rem}
+.modal-overlay.open{display:flex;align-items:flex-start;justify-content:center}
+.modal-box{background:var(--blanc);border-radius:8px;max-width:760px;width:100%;margin:auto;padding:3rem;position:relative}
+.modal-close{position:absolute;top:1.25rem;right:1.25rem;background:var(--lin);border:none;border-radius:4px;width:36px;height:36px;font-size:1.25rem;cursor:pointer;color:var(--texte-sec);display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.modal-close:hover{background:var(--sable);color:var(--blanc)}
+.modal-box h2{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--noir);margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--lin)}
+.modal-box h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--chene);margin:1.75rem 0 0.6rem}
+.modal-box p{font-size:0.9rem;color:var(--texte-sec);line-height:1.75;margin-bottom:0.75rem}
+.modal-box strong{color:var(--noir);font-weight:600}
+.modal-box a{color:var(--chene);text-decoration:underline}
+.modal-box ul{padding-left:1.25rem;margin-bottom:0.75rem}
+.modal-box ul li{font-size:0.9rem;color:var(--texte-sec);line-height:1.75}
+.modal-eyebrow{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--chene);font-weight:600;margin-bottom:0.5rem;display:block}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#accueil" class="nav-brand">Forêt Digitale</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#secteurs">Secteurs</a></li>
+    <li><a href="#process">Méthode</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Audit gratuit</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <svg class="hero-tree" viewBox="0 0 300 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M150 480 L150 280" stroke="#C4A97D" stroke-width="8" stroke-linecap="round"/>
+    <path d="M150 400 L90 320" stroke="#C4A97D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M150 370 L210 300" stroke="#C4A97D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M150 340 L80 240" stroke="#C4A97D" stroke-width="4" stroke-linecap="round"/>
+    <path d="M150 320 L220 240" stroke="#C4A97D" stroke-width="4" stroke-linecap="round"/>
+    <path d="M150 300 L100 200" stroke="#C4A97D" stroke-width="3" stroke-linecap="round"/>
+    <path d="M150 290 L200 210" stroke="#C4A97D" stroke-width="3" stroke-linecap="round"/>
+    <path d="M150 280 L130 180" stroke="#C4A97D" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M150 280 L170 160" stroke="#C4A97D" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M150 280 L150 120" stroke="#C4A97D" stroke-width="2" stroke-linecap="round"/>
+    <path d="M150 240 L110 150" stroke="#C4A97D" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M150 240 L190 155" stroke="#C4A97D" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M80 240 L50 180" stroke="#C4A97D" stroke-width="2" stroke-linecap="round"/>
+    <path d="M80 240 L100 170" stroke="#C4A97D" stroke-width="2" stroke-linecap="round"/>
+    <path d="M220 240 L200 170" stroke="#C4A97D" stroke-width="2" stroke-linecap="round"/>
+    <path d="M220 240 L250 175" stroke="#C4A97D" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <div class="hero-badge">
+    <span>Agence web locale — Seine-et-Marne (77)</span>
+  </div>
+
+  <h1 class="hero-title">
+    Votre présence digitale,<br>
+    <em>enracinée dans le territoire</em>
+  </h1>
+
+  <p class="hero-subtitle">
+    Sites web, applications et solutions digitales sur mesure pour les artisans, hôteliers et commerçants du bassin de Fontainebleau. Résultats mesurables, pas de jargon.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Obtenir mon audit gratuit</a>
+    <a href="#services" class="btn-ghost">Découvrir les services →</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">30+</span>
+      <span class="stat-label">Années d'expérience IT</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">72h</span>
+      <span class="stat-label">Délai de réponse garanti</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Résultat avant facture</span>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-avatar">JL</div>
+      <div class="about-territory">
+        <div class="territory-label">Zone d'intervention</div>
+        <div class="territory-val">Fontainebleau · Nemours · Milly-la-Forêt · Malesherbes</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <span class="section-eyebrow">Qui sommes-nous</span>
+      <h2 class="section-title">L'expertise des grandes entreprises,<br>au service des TPE locales</h2>
+      <p class="section-lead">
+        Jean-Louis Lourel — 30 ans d'expérience dans les systèmes IT complexes (Groupe ADP), désormais au service des entreprises qui font vivre le territoire de Fontainebleau.
+      </p>
+      <div class="differentiators">
+        <div class="diff-item">
+          <div class="diff-icon">🌿</div>
+          <div class="diff-text">
+            <strong>Ancrage local</strong>
+            <span>Connaissance du tissu économique Seine-et-Marne et de ses enjeux spécifiques</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-icon">⚡</div>
+          <div class="diff-text">
+            <strong>Agilité & rapidité</strong>
+            <span>Structure solo sans surcoût — interlocuteur unique du brief à la mise en ligne</span>
+          </div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-icon">🤖</div>
+          <div class="diff-text">
+            <strong>IA comme levier</strong>
+            <span>Automatisations intelligentes pour multiplier la valeur livrée, pas les délais</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <span class="section-eyebrow">Ce que je réalise</span>
+    <h2 class="section-title">Des solutions à la hauteur<br>de vos ambitions</h2>
+    <p class="section-lead">De la vitrine au système de réservation en ligne — des livrables concrets, pas des promesses.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <div class="service-icon">🌐</div>
+      <h3 class="service-name">Site vitrine & e-commerce</h3>
+      <p class="service-desc">Site professionnel rapide, beau et optimisé SEO local. Vos clients vous trouvent avant vos concurrents.</p>
+      <ul class="service-features">
+        <li>Design sur mesure, mobile-first</li>
+        <li>Référencement local (Google Maps)</li>
+        <li>Formulaire de contact & devis</li>
+        <li>Livraison en 3 à 5 semaines</li>
+      </ul>
+      <div class="service-price">À partir de 2 400 €</div>
+    </div>
+    <div class="service-card featured">
+      <span class="service-tag">Populaire</span>
+      <span class="service-num">02</span>
+      <div class="service-icon">🏨</div>
+      <h3 class="service-name">Réservation directe & booking</h3>
+      <p class="service-desc">Système de réservation intégré pour hôtels, chambres d'hôtes et gîtes — sans commission plateforme.</p>
+      <ul class="service-features">
+        <li>Calendrier disponibilités en temps réel</li>
+        <li>Paiement en ligne sécurisé (Stripe)</li>
+        <li>Zéro commission vs Booking.com</li>
+        <li>Synchronisation multi-canaux</li>
+      </ul>
+      <div class="service-price">À partir de 3 800 €</div>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <div class="service-icon">🔧</div>
+      <h3 class="service-name">Maintenance & suivi mensuel</h3>
+      <p class="service-desc">Votre site toujours à jour, sécurisé et performant. Vous gérez votre activité, je m'occupe du reste.</p>
+      <ul class="service-features">
+        <li>Mises à jour & sauvegardes quotidiennes</li>
+        <li>Monitoring & alertes 24h/24</li>
+        <li>1h de modifications incluse/mois</li>
+        <li>Rapport mensuel de performance</li>
+      </ul>
+      <div class="service-price">À partir de 149 €/mois</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-header">
+    <span class="section-eyebrow">La méthode</span>
+    <h2 class="section-title">Un process transparent,<br>sans mauvaise surprise</h2>
+    <p class="section-lead">Quatre étapes claires, des livrables validés à chaque phase, un seul interlocuteur du début à la fin.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-circle"><span class="step-num">1</span></div>
+      <div class="step-name">Audit gratuit</div>
+      <p class="step-desc">Analyse de votre présence digitale actuelle, benchmark concurrents locaux, identification des opportunités.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle"><span class="step-num">2</span></div>
+      <div class="step-name">Proposition</div>
+      <p class="step-desc">Devis détaillé, planning précis, contrat clair. Vous savez exactement ce que vous obtenez et pour quel prix.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle"><span class="step-num">3</span></div>
+      <div class="step-name">Réalisation</div>
+      <p class="step-desc">Maquette → validation → développement → tests. Jalons réguliers, zéro surprise en fin de projet.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle"><span class="step-num">4</span></div>
+      <div class="step-name">Suivi & croissance</div>
+      <p class="step-desc">Mise en ligne, formation à la prise en main, suivi des performances et optimisations continues.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTEURS -->
+<section class="secteurs" id="secteurs">
+  <div class="secteurs-header" style="max-width:1100px;margin:0 auto 3rem">
+    <span class="section-eyebrow">Secteurs d'expertise</span>
+    <h2 class="section-title">Je connais votre métier</h2>
+    <p class="section-lead">Chaque secteur a ses contraintes, ses plateformes, ses clients. Mon approche s'adapte à votre réalité terrain.</p>
+  </div>
+  <div class="secteurs-grid">
+    <div class="secteur-card">
+      <span class="secteur-emoji">🏰</span>
+      <div class="secteur-name">Tourisme & hébergement</div>
+      <p class="secteur-desc">Châteaux, gîtes, chambres d'hôtes, hôtels boutiques</p>
+    </div>
+    <div class="secteur-card">
+      <span class="secteur-emoji">🍷</span>
+      <div class="secteur-name">Gastronomie & restauration</div>
+      <p class="secteur-desc">Restaurants, traiteurs, producteurs locaux, caves</p>
+    </div>
+    <div class="secteur-card">
+      <span class="secteur-emoji">🪵</span>
+      <div class="secteur-name">Artisanat & savoir-faire</div>
+      <p class="secteur-desc">Maîtres verriers, ébénistes, créateurs, ateliers</p>
+    </div>
+    <div class="secteur-card">
+      <span class="secteur-emoji">🛍️</span>
+      <div class="secteur-name">Commerce & retail local</div>
+      <p class="secteur-desc">Boutiques, concept stores, galeries, antiquaires</p>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="temoignages" id="temoignages">
+  <div class="temoignages-header">
+    <span class="section-eyebrow">Ils en parlent mieux que moi</span>
+    <h2 class="section-title">Ce que disent mes clients</h2>
+  </div>
+  <div class="temoignages-grid">
+    <div class="temo-card">
+      <p class="temo-quote">« Depuis le nouveau site, nos réservations directes ont augmenté de 40 %. On ne paye plus les commissions Booking sur la moitié de notre remplissage. »</p>
+      <div class="temo-author">
+        <div class="temo-avatar">ML</div>
+        <div>
+          <span class="temo-name">Marie-Laure D.</span>
+          <span class="temo-role">Chambre d'hôtes — Grez-sur-Loing</span>
+        </div>
+      </div>
+    </div>
+    <div class="temo-card">
+      <p class="temo-quote">« Un vrai professionnel, à l'écoute et disponible. Le site reflète parfaitement l'identité de notre atelier. Nos clients internationaux nous trouvent désormais. »</p>
+      <div class="temo-author">
+        <div class="temo-avatar">PC</div>
+        <div>
+          <span class="temo-name">Pierre C.</span>
+          <span class="temo-role">Maître verrier — Nemours</span>
+        </div>
+      </div>
+    </div>
+    <div class="temo-card">
+      <p class="temo-quote">« Enfin un prestataire qui comprend les contraintes d'un château ouvert au public. Livré dans les délais, budget respecté, équipe formée. »</p>
+      <div class="temo-author">
+        <div class="temo-avatar">AR</div>
+        <div>
+          <span class="temo-name">Antoine R.</span>
+          <span class="temo-role">Domaine viticole — Fontainebleau</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section class="pricing" id="tarifs">
+  <div class="pricing-header">
+    <span class="section-eyebrow">Transparence totale</span>
+    <h2 class="section-title">Des tarifs clairs,<br>sans mauvaise surprise</h2>
+    <p class="section-lead">Facturation au forfait, jalons définis en amont. Vous savez ce que vous payez avant de signer.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <span class="pricing-plan">Starter</span>
+      <div class="pricing-price">2 400 <span>€</span></div>
+      <p class="pricing-desc">Site vitrine professionnel pour démarrer ou refondre votre présence en ligne.</p>
+      <ul class="pricing-features">
+        <li>Jusqu'à 8 pages</li>
+        <li>Design responsive mobile-first</li>
+        <li>SEO local de base</li>
+        <li>Formulaire de contact</li>
+        <li>Formation prise en main</li>
+      </ul>
+      <a href="#contact" class="btn-pricing btn-pricing-ghost">Démarrer</a>
+    </div>
+    <div class="pricing-card popular">
+      <span class="pricing-plan">Pro <span class="popular-badge">★ Recommandé</span></span>
+      <div class="pricing-price">3 800 <span>€</span></div>
+      <p class="pricing-desc">Site + réservation directe. L'offre la plus populaire pour l'hébergement et le tourisme.</p>
+      <ul class="pricing-features">
+        <li>Tout Starter inclus</li>
+        <li>Système de réservation intégré</li>
+        <li>Paiement Stripe en ligne</li>
+        <li>Galerie photos optimisée</li>
+        <li>Connexion Google My Business</li>
+      </ul>
+      <a href="#contact" class="btn-pricing btn-pricing-primary">Obtenir un devis</a>
+    </div>
+    <div class="pricing-card">
+      <span class="pricing-plan">Sur mesure</span>
+      <div class="pricing-price">Sur <span>devis</span></div>
+      <p class="pricing-desc">Application, e-commerce avancé, SaaS, automatisations — projets complexes à fort enjeu.</p>
+      <ul class="pricing-features">
+        <li>Architecture technique dédiée</li>
+        <li>Intégrations API tierces</li>
+        <li>Tableau de bord analytics</li>
+        <li>Maintenance prioritaire incluse</li>
+        <li>Accompagnement stratégique</li>
+      </ul>
+      <a href="#contact" class="btn-pricing btn-pricing-ghost">Discutons-en</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contact">
+  <h2 class="section-title">Votre audit digital gratuit,<br>sans engagement</h2>
+  <p>En 30 minutes, j'identifie ce qui vous fait perdre des clients en ligne et ce que l'on peut corriger. Disponible sur Fontainebleau et alentours.</p>
+  <div class="cta-actions">
+    <a href="mailto:contact@foretdigitale.fr" class="btn-white">Prendre rendez-vous</a>
+    <a href="tel:+33600000000" class="btn-outline-white">06 XX XX XX XX</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      Forêt Digitale
+      <p>Agence web & digital — Seine-et-Marne (77)</p>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#process">Méthode</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="mailto:contact@foretdigitale.fr">Contact</a>
+      <a href="#" onclick="openModal('modal-ml');return false;">Mentions légales</a>
+      <a href="#" onclick="openModal('modal-cgv');return false;">CGV</a>
+    </div>
+  </div>
+  <div class="footer-legal">
+    © 2026 Forêt Digitale — SASU au capital de 1 000 € — RCS Melun — SIRET en cours d'immatriculation
+  </div>
+</footer>
+
+<!-- MODALE MENTIONS LÉGALES -->
+<div class="modal-overlay" id="modal-ml" role="dialog" aria-modal="true" aria-labelledby="ml-title">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-ml')" aria-label="Fermer">×</button>
+    <span class="modal-eyebrow">Informations légales</span>
+    <h2 id="ml-title">Mentions légales</h2>
+
+    <h3>Éditeur du site</h3>
+    <p>
+      <strong>Forêt Digitale</strong><br>
+      SASU au capital de 1 000 €<br>
+      Siège social : [Adresse complète — à compléter]<br>
+      RCS Melun — SIRET : en cours d'immatriculation<br>
+      Code APE : 6201Z (Programmation informatique)<br>
+      Directeur de la publication : Jean-Louis Lourel<br>
+      Contact : <a href="mailto:contact@foretdigitale.fr">contact@foretdigitale.fr</a>
+    </p>
+
+    <h3>Hébergement</h3>
+    <p>
+      Ce site est hébergé par <strong>Vercel Inc.</strong><br>
+      340 Pine Street, Suite 701 — San Francisco, CA 94104, États-Unis<br>
+      <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a>
+    </p>
+
+    <h3>Propriété intellectuelle</h3>
+    <p>
+      L'ensemble du contenu de ce site (textes, visuels, structure, code) est la propriété exclusive de Forêt Digitale, sauf mention contraire. Toute reproduction, distribution ou utilisation sans autorisation écrite préalable est interdite.
+    </p>
+
+    <h3>Données personnelles (RGPD)</h3>
+    <p>
+      Ce site ne collecte aucune donnée personnelle sans votre consentement explicite. Les données transmises via le formulaire de contact (nom, email, message) sont utilisées uniquement pour répondre à votre demande et ne sont pas transmises à des tiers.
+    </p>
+    <p>
+      Conformément au Règlement (UE) 2016/679 (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, de suppression et de portabilité de vos données. Pour exercer ces droits : <a href="mailto:contact@foretdigitale.fr">contact@foretdigitale.fr</a>.
+    </p>
+
+    <h3>Cookies</h3>
+    <p>
+      Ce site peut utiliser des cookies techniques nécessaires à son fonctionnement. Aucun cookie publicitaire ou de tracking tiers n'est déposé sans votre consentement.
+    </p>
+
+    <h3>Liens hypertextes</h3>
+    <p>
+      Forêt Digitale ne saurait être tenu responsable du contenu des sites tiers vers lesquels des liens sont proposés.
+    </p>
+
+    <h3>Droit applicable</h3>
+    <p>
+      Le présent site est soumis au droit français. Tout litige relatif à son utilisation relève de la compétence exclusive des tribunaux du ressort du RCS de Melun.
+    </p>
+  </div>
+</div>
+
+<!-- MODALE CGV -->
+<div class="modal-overlay" id="modal-cgv" role="dialog" aria-modal="true" aria-labelledby="cgv-title">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal-cgv')" aria-label="Fermer">×</button>
+    <span class="modal-eyebrow">Conditions générales</span>
+    <h2 id="cgv-title">Conditions Générales de Vente</h2>
+
+    <h3>Article 1 — Objet</h3>
+    <p>
+      Les présentes Conditions Générales de Vente (CGV) s'appliquent à toutes les prestations de services numériques (création de sites web, développement d'applications, maintenance, conseil) réalisées par <strong>Forêt Digitale</strong>, SASU au capital de 1 000 €, à destination de ses clients professionnels et particuliers.
+    </p>
+
+    <h3>Article 2 — Devis et commande</h3>
+    <p>
+      Toute prestation fait l'objet d'un devis écrit détaillé, valable 30 jours. La commande est réputée ferme à réception du devis signé accompagné de l'acompte correspondant. Forêt Digitale se réserve le droit de refuser toute commande sans avoir à se justifier.
+    </p>
+
+    <h3>Article 3 — Tarifs et facturation</h3>
+    <p>
+      Les tarifs sont exprimés en euros HT. La TVA applicable est de 20 %. La facturation s'effectue selon les jalons convenus dans le devis, selon la structure suivante :
+    </p>
+    <ul>
+      <li>30 % à la commande (acompte)</li>
+      <li>40 % à la livraison de la maquette validée</li>
+      <li>30 % à la mise en ligne</li>
+    </ul>
+    <p>Les contrats de maintenance sont facturés mensuellement, à terme échu.</p>
+
+    <h3>Article 4 — Délais de paiement</h3>
+    <p>
+      Les factures sont payables à réception, par virement bancaire. Tout retard de paiement entraîne de plein droit l'application d'une pénalité égale à 3 fois le taux d'intérêt légal en vigueur, ainsi qu'une indemnité forfaitaire de recouvrement de 40 € (art. L.441-10 du Code de commerce).
+    </p>
+
+    <h3>Article 5 — Obligations du client</h3>
+    <p>
+      Le client s'engage à fournir dans les délais convenus l'ensemble des éléments nécessaires à la réalisation de la prestation (contenus, accès, validations). Tout retard imputable au client pourra entraîner un décalage du planning et/ou une révision du devis.
+    </p>
+
+    <h3>Article 6 — Propriété intellectuelle</h3>
+    <p>
+      Les droits de propriété intellectuelle sur les créations réalisées sont cédés au client à compter du règlement intégral de la facture. Forêt Digitale conserve le droit de mentionner la réalisation dans ses références commerciales, sauf opposition écrite du client.
+    </p>
+    <p>
+      Les outils, frameworks et bibliothèques open source utilisés dans le cadre des développements demeurent soumis à leurs licences respectives.
+    </p>
+
+    <h3>Article 7 — Responsabilité</h3>
+    <p>
+      Forêt Digitale s'engage à apporter tout le soin nécessaire à la réalisation des prestations. Sa responsabilité est limitée au montant HT de la prestation concernée. Forêt Digitale ne saurait être tenu responsable des conséquences liées à une indisponibilité d'hébergeur tiers, à des contenus fournis par le client, ou à des actes de malveillance informatique extérieurs.
+    </p>
+
+    <h3>Article 8 — Résiliation</h3>
+    <p>
+      En cas de résiliation à l'initiative du client après démarrage des travaux, l'acompte versé reste acquis à Forêt Digitale. Les travaux effectués jusqu'à la date de résiliation seront facturés au prorata du devis initial.
+    </p>
+    <p>
+      Les contrats de maintenance peuvent être résiliés par chaque partie avec un préavis d'un mois, par email avec accusé de réception.
+    </p>
+
+    <h3>Article 9 — Confidentialité</h3>
+    <p>
+      Forêt Digitale s'engage à traiter comme strictement confidentielles toutes les informations communiquées par le client dans le cadre de la prestation, et à ne pas les divulguer à des tiers sans accord préalable.
+    </p>
+
+    <h3>Article 10 — Droit applicable et litiges</h3>
+    <p>
+      Les présentes CGV sont soumises au droit français. En cas de litige, les parties s'engagent à rechercher une solution amiable avant toute action judiciaire. À défaut d'accord, le litige sera soumis au tribunal compétent du ressort du RCS de Melun.
+    </p>
+
+    <p style="margin-top:2rem;font-size:0.8rem;color:#9A8E7F;">
+      CGV version 1.0 — en vigueur à compter du 1er février 2027. Forêt Digitale se réserve le droit de modifier les présentes CGV à tout moment ; la version applicable est celle en vigueur à la date de la commande.
+    </p>
+  </div>
+</div>
+
+<script>
+function openModal(id){
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.modal-overlay').forEach(function(overlay){
+  overlay.addEventListener('click',function(e){
+    if(e.target===overlay){closeModal(overlay.id);}
+  });
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    document.querySelectorAll('.modal-overlay.open').forEach(function(m){closeModal(m.id);});
+  }
+});
+</script>
+
+</body>
+</html>
